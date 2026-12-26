@@ -1,0 +1,356 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+% Edited for : Kazi Rifat Al Muin
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+%----------PACKAGES----------
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+	pdftitle={Kazi Rifat Al Muin - Backend Engineer Resume},
+	pdfauthor={Kazi Rifat Al Muin},
+	pdfsubject={Backend Engineer Resume},
+	pdfkeywords={Backend Engineer, C++, Java, Go, Kubernetes, Linux, Cloud-Native Development, ICPC}
+}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+\input{glyphtounicode} % ensures unicode glyphs in pdf for ATS parsing
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+%----------PAGE STYLE----------
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%----------MARGIN ADJUSTMENTS----------
+\addtolength{\oddsidemargin}{-0.35in}
+\addtolength{\evensidemargin}{-0.35in}
+\addtolength{\textwidth}{0.8in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+%----------LIST AND TEXT SETTINGS----------
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\setlength{\parskip}{0pt}
+
+%----------SECTION FORMATTING----------
+\titleformat{\section}{
+	\vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure generated PDF is machine readable / ATS parsable
+\pdfgentounicode=1
+
+
+%-------------------------
+% CUSTOM COMMANDS
+%-------------------------
+
+% Compact bullet item
+\newcommand{\resumeItem}[1]{
+	\item\small{#1}
+}
+
+% Class list command; kept from original template
+\newcommand{\classesList}[4]{
+	\item\small{
+		{#1 #2 #3 #4}
+	}
+}
+
+% Standard heading command
+% #1 = Institution/Company
+% #2 = Date
+% #3 = Degree/Role
+% #4 = Location
+\newcommand{\resumeSubheading}[4]{
+	\vspace{-2pt}\item
+	\begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+		\textbf{#1} & \textbf{\small #2} \\
+		\textit{\small#3} & \textit{\small #4} \\
+	\end{tabular*}\vspace{-6pt}
+}
+
+% Sub-subheading command; kept from original template
+\newcommand{\resumeSubSubheading}[2]{
+	\item
+	\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+		\textit{\small#1} & \textit{\small #2} \\
+	\end{tabular*}\vspace{-6pt}
+}
+
+% Project heading command
+% Left side = Project name + technology stack
+% Right side = GitHub + Live Demo + Video + Year
+% Negative vspace removes extra gap between project title and bullets.
+\newcommand{\resumeProjectHeading}[2]{
+	\item
+	\begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+		\small#1 & \small#2\\
+	\end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}}
+
+%----------BULLET STYLES----------
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+%----------LIST ENVIRONMENTS----------
+
+% Heading-style sections such as Education
+\newcommand{\resumeSubHeadingListStart}{
+	\begin{itemize}[leftmargin=0.0in, label={}, itemsep=1pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+	}
+	
+	\newcommand{\resumeSubHeadingListEnd}{
+	\end{itemize}
+}
+
+% Normal compact bullet lists for Achievements and Leadership
+\newcommand{\resumeItemListStart}{
+	\begin{itemize}[
+		leftmargin=0.15in,
+		itemsep=0pt,
+		topsep=1pt,
+		parsep=0pt,
+		partopsep=0pt
+		]
+	}
+	
+	\newcommand{\resumeItemListEnd}{
+	\end{itemize}\vspace{-4pt}
+}
+
+% Project list environment
+% This reduces vertical space between project blocks.
+\newcommand{\resumeProjectListStart}{
+	\begin{itemize}[leftmargin=0.0in, label={}, itemsep=0pt, topsep=1pt, parsep=0pt, partopsep=0pt]
+	}
+	
+	\newcommand{\resumeProjectListEnd}{
+	\end{itemize}\vspace{-5pt}
+}
+
+% Project bullet list
+% topsep=0pt keeps bullets directly under project title.
+% itemsep=0pt keeps bullet lines compact.
+\newcommand{\resumeProjectItemListStart}{
+	\begin{itemize}[
+		leftmargin=0.15in,
+		itemsep=0pt,
+		topsep=0pt,
+		parsep=0pt,
+		partopsep=0pt
+		]
+	}
+	
+	% Negative space after bullets reduces gap before the next project title.
+	\newcommand{\resumeProjectItemListEnd}{
+	\end{itemize}\vspace{-6pt}
+}
+
+
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Professional Summary > Education > Skills > Achievements > Projects > Leadership & Activities
+
+\begin{document}
+	
+	%----------HEADING----------
+	\begin{center}
+		{\Huge \scshape Kazi Rifat Al Muin} \\[6pt]
+		
+		\small
+		Khulna, Bangladesh
+		\quad $|$ \quad
+		+8801793299246
+		\quad $|$ \quad
+		\href{mailto:kazirifatalmuin246@gmail.com}
+		{kazirifatalmuin246@gmail.com}
+		\\[4pt]
+		
+		\href{https://rifatalmuin.com/}
+		{Portfolio}
+		\quad $|$ \quad
+		\href{https://www.linkedin.com/in/rifatalmuin/}
+		{LinkedIn}
+		\quad $|$ \quad
+		\href{https://github.com/kazirifatalmuin}
+		{GitHub}
+		\quad $|$ \quad
+		\href{https://codeforces.com/profile/rifatalmuin}
+		{Codeforces}
+		\quad $|$ \quad
+		\href{https://www.codechef.com/users/rifat_al_muin}
+		{CodeChef}
+		%		\quad $|$ \quad
+		%		\href{https://leetcode.com/u/rifat_246/}
+		%		{\raisebox{-0.1\height}{\faIcon{code}}~LeetCode}
+	\end{center}
+	
+	
+	%-----------PROFESSIONAL SUMMARY-----------
+	\section{Professional Summary}
+	\small{
+		KUET Computer Science and Engineering undergraduate with a programming background in C/C++, Java, and C\#, plus project experience with Spring Boot, Laravel, SQL, REST APIs, and Docker. Three-time ICPC Asia Dhaka Regionalist, ranked 23rd in 2026. Eager to develop backend tools and learn Go, Linux, Kubernetes, and cloud-native development.
+	}
+	\vspace{-4pt}
+	
+	
+	
+	%-----------EDUCATION-----------
+	\section{Education}
+	
+	\resumeSubHeadingListStart
+	
+	\resumeSubheading
+	{Khulna University of Engineering \& Technology}
+	{January 2023 -- July 2027}
+	{Bachelor of Science in Computer Science and Engineering}
+	{Khulna, Bangladesh}
+	
+	\vspace{6pt}
+	
+	\resumeSubheading
+	{Govt. M. M. City College, Khulna}
+	{June 2019 -- February 2022}
+	{Higher Secondary Certificate in Science}
+	{Khulna, Bangladesh}
+	
+	\resumeSubHeadingListEnd
+	
+	
+	
+	%-----------SKILLS-----------
+	\section{Skills}
+	
+	
+	\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, topsep=2pt, parsep=0pt, partopsep=0pt]
+		\small{\item{
+				\textbf{Programming Languages}{: C++, C, Java, C\#, Python, PHP, JavaScript, Swift} \\
+				\textbf{Backend \& Frameworks}{: Spring Boot, Laravel, ASP.NET, Node.js, React} \\
+				\textbf{Databases}{: MySQL, PostgreSQL, SQL Server, Firebase, MongoDB} \\
+				\textbf{Core Skills}{: Data Structures and Algorithms, Object-Oriented Programming, REST APIs, SQL, Competitive Programming} \\
+				\textbf{Tools \& Platforms}{: Git, GitHub, Docker, GitHub Actions, Jira, cPanel Hosting}
+		}}
+	\end{itemize}
+	
+	\vspace{-4pt}
+	
+	
+	
+	%-----------ACHIEVEMENTS-----------
+	\section{Achievements}
+	
+	\resumeItemListStart
+	
+	\resumeItem{\textbf{Three-time ICPC Asia Dhaka Regionalist}: ranked \textbf{23rd} in 2026, \textbf{45th} in 2025, and \textbf{38th} in 2024.}
+	\resumeItem{\textbf{Specialist} at \href{https://codeforces.com/profile/rifatalmuin}{\textbf{Codeforces}} with a maximum rating of \textbf{1501}.}
+	\resumeItem{\textbf{3-Star} at \href{https://www.codechef.com/users/rifat_al_muin}{\textbf{CodeChef}} with a maximum rating of \textbf{1718}.}
+	
+	\resumeItem{Ranked 26th at AUST Inter University Programming Contest (2025) and 34th at UU Inter University Programming Contest (2025).}
+	\resumeItem{Ranked 42nd at DUET Inter University Programming Contest (2025) and 29th at BUET Inter University Programming Contest (2024).}
+	
+	\resumeItem{\textbf{Regional Winner} of the \textbf{Bangladesh Mathematical Olympiad} in 2020 and 2021.}
+	\resumeItem{Solved \textbf{over 2,000 programming problems} across multiple online judges.}
+	\resumeItem{Participated in \textbf{more than 15} national-level \textbf{onsite} programming contests.}
+	
+	\resumeItemListEnd
+	
+	
+	
+	%-----------PROJECTS-----------
+	\section{Projects}
+	
+	\resumeProjectListStart
+	
+	%----------PROJECT 1----------
+	\resumeProjectHeading
+	{\textbf{MyDoctor - Health Management System} $|$ \emph{Laravel, PHP, MySQL, Bootstrap}}
+	{\href{https://github.com/KaziRifatAlMuin/MyDoctor}{GitHub} $|$ \href{https://mydoctor.rifatalmuin.com/}{Live Demo} $|$ \textbf{2026}}
+	
+	\resumeProjectItemListStart
+	
+	\resumeItem{Integrated a \textbf{Retrieval-Augmented Generation (RAG)} assistant (OpenRouter, Gemini) and user-scoped text-to-SQL queries.}
+	
+	\resumeItem{Built a Laravel and MySQL health dashboard with metric visualizations and personalized suggestions.}
+	
+	\resumeProjectItemListEnd
+	
+	%----------PROJECT 2----------
+	\resumeProjectHeading
+		{\textbf{TechBazar - Marketplace Backend} $|$ \emph{Java, Spring Boot, PostgreSQL, Docker}}
+		{\href{https://github.com/KaziRifatAlMuin/tech-bazar}{GitHub} $|$ \href{https://tech-bazar-gh8k.onrender.com}{Live Demo} $|$ \textbf{2026}}
+	
+	\resumeProjectItemListStart
+	
+	\resumeItem{Built marketplace workflows with \textbf{Spring Boot}, Java, PostgreSQL, and Thymeleaf.}
+	
+		\resumeItem{Implemented role-based access for administrators, sellers, and buyers; integrated Docker and CI workflows.}
+	
+	\resumeProjectItemListEnd
+	
+	%----------PROJECT 3----------
+	\resumeProjectHeading
+	{\textbf{CodeQuest} $|$ \emph{Laravel, PHP, MySQL, Bootstrap}}
+	{\href{https://github.com/KaziRifatAlMuin/CodeQuest}{GitHub} $|$ \href{https://codequest.rifatalmuin.com/}{Live Demo} $|$ \textbf{2025}}
+	
+	\resumeProjectItemListStart
+	
+	\resumeItem{Built a Laravel and MySQL competitive programming platform with problem tracking, tag filters, editorials, leaderboards, and following features.}
+	
+	\resumeProjectItemListEnd
+	
+	\resumeProjectListEnd
+	
+	%-----------LEADERSHIP & ACTIVITIES-----------
+	\section{Leadership \& Activities}
+	
+	\resumeItemListStart
+	
+	\resumeItem{\textit{Assistant General Secretary}, Special Group Interested in Programming Contest (SGIPC), KUET: coordinated contests, workshops, mentoring, and CP training.}
+	
+	\resumeItem{\textit{Assistant General Secretary}, KUET Adventure Club: organized campaigns and cycling events.}
+	
+	\resumeItem{\textit{Media and Publication Secretary}, DREAM-KUET: supported blood donation and testing campaigns and built the \href{https://dream.rifatalmuin.com}{blood donation management website}.}
+	
+	%	\resumeItem{\textbf{TRY-KUET} -- \textit{Creative Secretary} $|$ Supported \textbf{fundraising}, volunteer \textbf{coordination}, and \textbf{community welfare} initiatives like winter cloth distribution.}
+	
+	\resumeItemListEnd
+	
+\end{document}
